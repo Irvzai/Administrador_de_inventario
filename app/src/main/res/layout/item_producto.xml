@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    TARJETA DE PRODUCTO (una fila del RecyclerView)  ->  lo usa el Adapter
+    Clase de binding: ItemProductoBinding
+
+    IDs para el .kt:
+      ivProducto   -> imagen (si no hay, ya trae un marcador por defecto)
+      tvNombre, tvCodigo, tvPrecio, tvStock -> datos del producto
+      layoutAccionesAdmin -> contiene btnEditar y btnEliminar. Solo para ADMIN:
+                             oculto (gone) por defecto, mostrar si el rol es admin
+-->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    app:cardBackgroundColor="@color/app_surface"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/outline_soft"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="12dp">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/ivProducto"
+            android:layout_width="76dp"
+            android:layout_height="76dp"
+            android:contentDescription="@string/cd_imagen_producto"
+            android:scaleType="centerCrop"
+            android:src="@drawable/placeholder_producto"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.App.Foto" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvNombre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:textAppearance="@style/TextAppearance.App.TituloSeccion"
+                tools:text="Aceite de oliva extra virgen 500 ml" />
+
+            <TextView
+                android:id="@+id/tvCodigo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textAppearance="@style/TextAppearance.App.Detalle"
+                tools:text="7501055300075" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:baselineAligned="false"
+                android:gravity="start"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvPrecio"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.App.Precio"
+                    tools:text="$ 189.50" />
+
+                <TextView
+                    android:id="@+id/tvStock"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textAppearance="@style/TextAppearance.App.Detalle"
+                    tools:text="24 en existencia" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- SOLO ADMIN -->
+        <LinearLayout
+            android:id="@+id/layoutAccionesAdmin"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <ImageButton
+                android:id="@+id/btnEditar"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/producto_editar"
+                app:srcCompat="@drawable/ic_edit"
+                app:tint="@color/brand_primary" />
+
+            <ImageButton
+                android:id="@+id/btnEliminar"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/producto_eliminar"
+                app:srcCompat="@drawable/ic_delete"
+                app:tint="@color/error_red" />
+        </LinearLayout>
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Todos los textos de la interfaz. No hay texto escrito directamente en los layouts. -->
+<resources>
+
+    <!-- Login -->
+    <string name="cd_logo">Logo de la aplicación</string>
+    <string name="login_titulo">Anaquel</string>
+    <string name="login_subtitulo">Inicia sesión para consultar tu almacén.</string>
+    <string name="login_hint_usuario">Usuario</string>
+    <string name="login_hint_password">Contraseña</string>
+    <string name="login_boton">Iniciar sesión</string>
+    <string name="login_error">Usuario o contraseña incorrectos</string>
+
+    <!-- Inventario -->
+    <string name="inventario_titulo">Inventario</string>
+    <string name="rol_admin">Administrador</string>
+    <string name="rol_usuario">Empleado</string>
+    <string name="inventario_buscar_hint">Buscar por nombre o código</string>
+    <string name="inventario_escanear">Escanear código de barras</string>
+    <string name="inventario_agregar">Agregar producto</string>
+    <string name="inventario_vacio_titulo">Aún no hay productos</string>
+    <string name="inventario_vacio_texto">Los productos que agregues aparecerán aquí.</string>
+    <string name="cd_cerrar_sesion">Cerrar sesión</string>
+
+    <!-- Tarjeta de producto -->
+    <string name="cd_imagen_producto">Imagen del producto</string>
+    <string name="producto_editar">Editar producto</string>
+    <string name="producto_eliminar">Eliminar producto</string>
+
+    <!-- Formulario de producto -->
+    <string name="form_titulo_nuevo">Nuevo producto</string>
+    <string name="form_titulo_editar">Editar producto</string>
+    <string name="form_hint_nombre">Nombre del producto</string>
+    <string name="form_hint_codigo">Código de barras</string>
+    <string name="form_hint_precio">Precio (MXN)</string>
+    <string name="form_hint_stock">Existencias</string>
+    <string name="form_seccion_imagen">Foto opcional</string>
+    <string name="form_seccion_datos">Datos del producto</string>
+    <string name="form_seccion_precio">Precio y existencias</string>
+    <string name="form_elegir_imagen">Elegir imagen</string>
+    <string name="form_guardar">Guardar</string>
+    <string name="form_cancelar">Cancelar</string>
+    <string name="cd_volver">Volver</string>
+
+</resources>

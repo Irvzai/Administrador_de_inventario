@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anaquel · Catálogo de productos</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--papel:#f7f5ed;--tinta:#163d34;--borde:#d8dcd1;--acento:#cce79c}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:"Segoe UI",sans-serif}
+main{max-width:1320px;margin:auto;padding:36px clamp(16px,5vw,64px) 64px}
+header{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--borde);padding-bottom:24px}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.06;margin:0}
+h1{font-size:clamp(32px,4.2vw,62px)}
+header p{font-size:16px;line-height:1.45;margin:9px 0 0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #267345;outline-offset:4px}
+.accion{padding:10px 18px;border:1px solid var(--tinta);background:transparent;border-radius:9px;font-weight:600;min-height:44px}
+.accion:hover{background:#e6eadc}
+#imprimir{white-space:nowrap}
+.catalogo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:16px;margin-top:24px}
+.producto{color:var(--tinta);border:1px solid var(--borde);border-radius:16px;background:white;padding:0;overflow:hidden;display:flex;flex-direction:column;align-items:stretch}
+.producto:hover{border-color:#467958}
+.foto{width:100%;aspect-ratio:4/3;object-fit:contain;background:#f1f0e9;display:block}
+.detalle{display:flex;align-items:center;flex-direction:column;padding:16px 12px}
+strong{font-size:18px;margin-bottom:12px;line-height:1.2}
+.barras{width:100%;height:auto;display:block;image-rendering:pixelated}
+.codigo{font:600 15px/1.3 Consolas,monospace;letter-spacing:.1em;margin-top:4px}
+dialog{border:0;border-radius:20px;padding:0;color:var(--tinta);background:white;width:min(92vw,980px);max-width:100vw;max-height:96dvh;box-shadow:0 20px 80px #0a271a40}
+dialog::backdrop{background:#102920bd}
+.ampliada{padding:clamp(16px,3vw,36px)}
+.controles{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.flechas{display:flex;gap:8px}
+.datos{display:flex;align-items:center;gap:20px;margin:18px 0}
+.datos img{width:min(22vw,148px);aspect-ratio:1;object-fit:contain;border-radius:12px;background:var(--papel)}
+h2{font-size:clamp(30px,5.5vw,64px)}
+.etiqueta{margin:0 auto;text-align:center;max-width:780px;background:white}
+.etiqueta .codigo{display:block;font-size:clamp(22px,3.4vw,38px)}
+@media(max-width:550px){header{align-items:flex-start;flex-wrap:wrap}.catalogo{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}strong{font-size:15px;min-height:2.4em}.accion{padding:6px 11px}.detalle{padding:10px 4px}}
+@page{size:letter portrait;margin:10mm}
+@media print{
+ body,main{margin:0;padding:0;background:white}
+ header,dialog,dialog::backdrop{display:none!important}
+ .catalogo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0}
+ .producto{height:48mm;border:1px dashed #888;border-radius:0;padding:2mm;break-inside:avoid;page-break-inside:avoid;display:grid;grid-template-columns:22mm 1fr;align-items:center}
+ .producto .foto{width:22mm;height:24mm;object-fit:contain;background:white}.detalle{padding:2mm 0}.detalle strong{font:600 11pt/1.15 "Segoe UI",sans-serif;min-height:0;margin:0 0 2mm;text-align:center}
+ .detalle .codigo{font-size:9pt;margin:1mm 0 0}.barras{height:auto;max-width:100%}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>Anaquel</h1><p>Elige un producto para ampliar su código de barras.</p></div><button id="imprimir" class="accion" type="button">Imprimir etiquetas</button></header>
+<section class="catalogo" aria-label="Catálogo de productos">
+<button class="producto" type="button" aria-label="Ampliar Taza de cerámica" data-nombre="Taza de cerámica" data-codigo="ANA-101">
+  <img class="foto" src="../app/src/main/assets/catalogo/ANA-101.jpg" alt="">
+  <span class="detalle"><strong>Taza de cerámica</strong><img class="barras" src="etiquetas/ANA-101.png" alt="Código de barras ANA-101"><span class="codigo">ANA-101</span></span>
+</button>
+<button class="producto" type="button" aria-label="Ampliar Botella térmica" data-nombre="Botella térmica" data-codigo="ANA-102">
+  <img class="foto" src="../app/src/main/assets/catalogo/ANA-102.jpg" alt="">
+  <span class="detalle"><strong>Botella térmica</strong><img class="barras" src="etiquetas/ANA-102.png" alt="Código de barras ANA-102"><span class="codigo">ANA-102</span></span>
+</button>
+<button class="producto" type="button" aria-label="Ampliar Prensa francesa" data-nombre="Prensa francesa" data-codigo="ANA-103">
+  <img class="foto" src="../app/src/main/assets/catalogo/ANA-103.jpg" alt="">
+  <span class="detalle"><strong>Prensa francesa</strong><img class="barras" src="etiquetas/ANA-103.png" alt="Código de barras ANA-103"><span class="codigo">ANA-103</span></span>
+</button>
+<button class="producto" type="button" aria-label="Ampliar Tetera de vidrio" data-nombre="Tetera de vidrio" data-codigo="ANA-104">
+  <img class="foto" src="../app/src/main/assets/catalogo/ANA-104.jpg" alt="">
+  <span class="detalle"><strong>Tetera de vidrio</strong><img class="barras" src="etiquetas/ANA-104.png" alt="Código de barras ANA-104"><span class="codigo">ANA-104</span></span>
+</button>
+<button class="producto" type="button" aria-label="Ampliar Molinillo de café" data-nombre="Molinillo de café" data-codigo="ANA-105">
+  <img class="foto" src="../app/src/main/assets/catalogo/ANA-105.jpg" alt="">
+  <span class="detalle"><strong>Molinillo de café</strong><img class="barras" src="etiquetas/ANA-105.png" alt="Código de barras ANA-105"><span class="codigo">ANA-105</span></span>
+</button>
+<button class="producto" type="button" aria-label="Ampliar Cafetera italiana" data-nombre="Cafetera italiana" data-codigo="ANA-106">
+  <img class="foto" src="../app/src/main/assets/catalogo/ANA-106.jpg" alt="">
+  <span class="detalle"><strong>Cafetera italiana</strong><img class="barras" src="etiquetas/ANA-106.png" alt="Código de barras ANA-106"><span class="codigo">ANA-106</span></span>
+</button>
+<button class="producto" type="button" aria-label="Ampliar Báscula de cocina" data-nombre="Báscula de cocina" data-codigo="ANA-107">
+  <img class="foto" src="../app/src/main/assets/catalogo/ANA-107.jpg" alt="">
+  <span class="detalle"><strong>Báscula de cocina</strong><img class="barras" src="etiquetas/ANA-107.png" alt="Código de barras ANA-107"><span class="codigo">ANA-107</span></span>
+</button>
+<button class="producto" type="button" aria-label="Ampliar Reloj de arena" data-nombre="Reloj de arena" data-codigo="ANA-108">
+  <img class="foto" src="../app/src/main/assets/catalogo/ANA-108.jpg" alt="">
+  <span class="detalle"><strong>Reloj de arena</strong><img class="barras" src="etiquetas/ANA-108.png" alt="Código de barras ANA-108"><span class="codigo">ANA-108</span></span>
+</button>
+<button class="producto" type="button" aria-label="Ampliar Plato de postre" data-nombre="Plato de postre" data-codigo="ANA-109">
+  <img class="foto" src="../app/src/main/assets/catalogo/ANA-109.jpg" alt="">
+  <span class="detalle"><strong>Plato de postre</strong><img class="barras" src="etiquetas/ANA-109.png" alt="Código de barras ANA-109"><span class="codigo">ANA-109</span></span>
+</button>
+<button class="producto" type="button" aria-label="Ampliar Cuenco de cerámica" data-nombre="Cuenco de cerámica" data-codigo="ANA-110">
+  <img class="foto" src="../app/src/main/assets/catalogo/ANA-110.jpg" alt="">
+  <span class="detalle"><strong>Cuenco de cerámica</strong><img class="barras" src="etiquetas/ANA-110.png" alt="Código de barras ANA-110"><span class="codigo">ANA-110</span></span>
+</button>
+<button class="producto" type="button" aria-label="Ampliar Jarra de vidrio" data-nombre="Jarra de vidrio" data-codigo="ANA-111">
+  <img class="foto" src="../app/src/main/assets/catalogo/ANA-111.jpg" alt="">
+  <span class="detalle"><strong>Jarra de vidrio</strong><img class="barras" src="etiquetas/ANA-111.png" alt="Código de barras ANA-111"><span class="codigo">ANA-111</span></span>
+</button>
+<button class="producto" type="button" aria-label="Ampliar Vaso acanalado" data-nombre="Vaso acanalado" data-codigo="ANA-112">
+  <img class="foto" src="../app/src/main/assets/catalogo/ANA-112.jpg" alt="">
+  <span class="detalle"><strong>Vaso acanalado</strong><img class="barras" src="etiquetas/ANA-112.png" alt="Código de barras ANA-112"><span class="codigo">ANA-112</span></span>
+</button>
+<button class="producto" type="button" aria-label="Ampliar Colador de té" data-nombre="Colador de té" data-codigo="ANA-113">
+  <img class="foto" src="../app/src/main/assets/catalogo/ANA-113.jpg" alt="">
+  <span class="detalle"><strong>Colador de té</strong><img class="barras" src="etiquetas/ANA-113.png" alt="Código de barras ANA-113"><span class="codigo">ANA-113</span></span>
+</button>
+<button class="producto" type="button" aria-label="Ampliar Cuchara de madera" data-nombre="Cuchara de madera" data-codigo="ANA-114">
+  <img class="foto" src="../app/src/main/assets/catalogo/ANA-114.jpg" alt="">
+  <span class="detalle"><strong>Cuchara de madera</strong><img class="barras" src="etiquetas/ANA-114.png" alt="Código de barras ANA-114"><span class="codigo">ANA-114</span></span>
+</button>
+<button class="producto" type="button" aria-label="Ampliar Espátula de silicona" data-nombre="Espátula de silicona" data-codigo="ANA-115">
+  <img class="foto" src="../app/src/main/assets/catalogo/ANA-115.jpg" alt="">
+  <span class="detalle"><strong>Espátula de silicona</strong><img class="barras" src="etiquetas/ANA-115.png" alt="Código de barras ANA-115"><span class="codigo">ANA-115</span></span>
+</button>
+<button class="producto" type="button" aria-label="Ampliar Batidor de globo" data-nombre="Batidor de globo" data-codigo="ANA-116">
+  <img class="foto" src="../app/src/main/assets/catalogo/ANA-116.jpg" alt="">
+  <span class="detalle"><strong>Batidor de globo</strong><img class="barras" src="etiquetas/ANA-116.png" alt="Código de barras ANA-116"><span class="codigo">ANA-116</span></span>
+</button>
+<button class="producto" type="button" aria-label="Ampliar Tabla de bambú" data-nombre="Tabla de bambú" data-codigo="ANA-117">
+  <img class="foto" src="../app/src/main/assets/catalogo/ANA-117.jpg" alt="">
+  <span class="detalle"><strong>Tabla de bambú</strong><img class="barras" src="etiquetas/ANA-117.png" alt="Código de barras ANA-117"><span class="codigo">ANA-117</span></span>
+</button>
+<button class="producto" type="button" aria-label="Ampliar Salero de vidrio" data-nombre="Salero de vidrio" data-codigo="ANA-118">
+  <img class="foto" src="../app/src/main/assets/catalogo/ANA-118.jpg" alt="">
+  <span class="detalle"><strong>Salero de vidrio</strong><img class="barras" src="etiquetas/ANA-118.png" alt="Código de barras ANA-118"><span class="codigo">ANA-118</span></span>
+</button>
+<button class="producto" type="button" aria-label="Ampliar Azucarera de cerámica" data-nombre="Azucarera de cerámica" data-codigo="ANA-119">
+  <img class="foto" src="../app/src/main/assets/catalogo/ANA-119.jpg" alt="">
+  <span class="detalle"><strong>Azucarera de cerámica</strong><img class="barras" src="etiquetas/ANA-119.png" alt="Código de barras ANA-119"><span class="codigo">ANA-119</span></span>
+</button>
+<button class="producto" type="button" aria-label="Ampliar Servilletero de madera" data-nombre="Servilletero de madera" data-codigo="ANA-120">
+  <img class="foto" src="../app/src/main/assets/catalogo/ANA-120.jpg" alt="">
+  <span class="detalle"><strong>Servilletero de madera</strong><img class="barras" src="etiquetas/ANA-120.png" alt="Código de barras ANA-120"><span class="codigo">ANA-120</span></span>
+</button>
+</section>
+</main>
+<dialog aria-labelledby="nombre">
+<div class="ampliada">
+<div class="controles"><div class="flechas"><button class="accion" id="anterior" type="button">Anterior</button><button class="accion" id="siguiente" type="button">Siguiente</button></div><button class="accion" id="cerrar" type="button">Cerrar</button></div>
+<div class="datos"><img id="foto-grande" alt=""><h2 id="nombre"></h2></div>
+<div class="etiqueta"><img class="barras" id="barra-grande" alt="Código de barras para escanear"><span class="codigo" id="codigo"></span></div>
+</div>
+</dialog>
+<script>
+const productos = [...document.querySelectorAll('.producto')];
+const dialogo = document.querySelector('dialog');
+let indice = 0;
+function mostrar(posicion) {
+  indice = (posicion + productos.length) % productos.length;
+  const producto = productos[indice];
+  document.getElementById('nombre').textContent = producto.dataset.nombre;
+  document.getElementById('codigo').textContent = producto.dataset.codigo;
+  document.getElementById('foto-grande').src = producto.querySelector('.foto').src;
+  document.getElementById('barra-grande').src = producto.querySelector('.barras').src;
+  if (!dialogo.open) dialogo.showModal();
+}
+productos.forEach((producto, posicion) => producto.addEventListener('click', () => mostrar(posicion)));
+document.getElementById('imprimir').addEventListener('click', () => window.print());
+document.getElementById('anterior').addEventListener('click', () => mostrar(indice - 1));
+document.getElementById('siguiente').addEventListener('click', () => mostrar(indice + 1));
+document.getElementById('cerrar').addEventListener('click', () => dialogo.close());
+dialogo.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') mostrar(indice - 1);
+  if (event.key === 'ArrowRight') mostrar(indice + 1);
+});
+</script>
+</body>
+</html>

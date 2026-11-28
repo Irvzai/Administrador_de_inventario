@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paleta de la app. Archivo propio para no chocar con el colors.xml que genera Android Studio. -->
+<resources>
+    <color name="brand_primary">#145B4A</color>
+    <color name="brand_primary_container">#D4EEDB</color>
+    <color name="brand_on_primary">#FFFFFF</color>
+    <color name="app_background">#F8F6EF</color>
+    <color name="app_surface">#FFFFFF</color>
+    <color name="text_primary">#14181F</color>
+    <color name="text_secondary">#506357</color>
+    <color name="field_outline">#8B95A5</color>
+    <color name="outline_soft">#D8DDE6</color>
+    <color name="placeholder_bg">#E6EDDC</color>
+    <color name="error_red">#B3261E</color>
+</resources>
