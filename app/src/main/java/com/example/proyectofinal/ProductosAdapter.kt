@@ -33,7 +33,7 @@ class ProductosAdapter(
             tvCodigo.isVisible = producto.codigo.isNotEmpty()
             tvPrecio.text = moneda.format(BigDecimal.valueOf(producto.centavos, 2))
             tvStock.text = if (producto.stock == 0) "Agotado" else "${producto.stock} en existencia"
-            ivProducto.load(producto.foto) { fallback(R.drawable.placeholder_producto); error(R.drawable.placeholder_producto) }
+            ivProducto.load(producto.foto)
             layoutAccionesAdmin.isVisible = admin
             btnEditar.setOnClickListener { editar(producto) }
             btnEliminar.setOnClickListener { eliminar(producto) }

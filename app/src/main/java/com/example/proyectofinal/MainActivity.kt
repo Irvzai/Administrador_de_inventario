@@ -50,8 +50,37 @@ class MainActivity : AppCompatActivity() {
             }
         }
     }
+    private val camara = registerForActivityResult(ActivityResultContracts.TakePicturePreview()) { bitmap ->
+        if (bitmap != null && form != null && admin) {
+            try {
+                val archivo = java.io.File(cacheDir, "producto_${System.currentTimeMillis()}.jpg")
+                archivo.outputStream().use { out ->
+                    bitmap.compress(android.graphics.Bitmap.CompressFormat.JPEG, 90, out)
+                }
+                val uri = Uri.fromFile(archivo)
+                foto = uri.toString()
+                form?.ivProductoForm?.load(uri)
+            } catch (e: Exception) {
+                aviso("No se pudo guardar la foto de la cámara.")
+            }
+        }
+    }
+    private val pedirPermisoCamara = registerForActivityResult(ActivityResultContracts.RequestPermission()) { concedido ->
+        if (concedido) {
+            camara.launch(null)
+        } else {
+            aviso("Se requiere permiso de cámara para tomar fotos.")
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        val prefs = getSharedPreferences("prefs", MODE_PRIVATE)
+        val esOscuro = prefs.getBoolean("modo_oscuro", false)
+        androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(
+            if (esOscuro) androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES 
+            else androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
+        )
+
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         cuenta = savedInstanceState?.getString("cuenta")
@@ -61,7 +90,7 @@ class MainActivity : AppCompatActivity() {
             editId = savedInstanceState.getLong("editId")
             formulario(db.productos().find { it.id == editId })
             foto = savedInstanceState.getString("foto")
-            form?.ivProductoForm?.load(foto) { fallback(R.drawable.placeholder_producto) }
+            form?.ivProductoForm?.load(foto)
         } else inventario()
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
@@ -151,11 +180,43 @@ class MainActivity : AppCompatActivity() {
         lista = ui
         presentar(ui.root)
         ui.toolbarInventario.subtitle = if (admin) "Anaquel  ·  Administrador" else "Anaquel  ·  Empleado"
+        ui.toolbarInventario.setNavigationOnClickListener { ui.drawerLayout.open() }
         ui.btnCerrarSesion.setOnClickListener { salir() }
+        ViewCompat.setOnApplyWindowInsetsListener(ui.toolbarInventario) { view, insets ->
+            val statusBar = insets.getInsets(WindowInsetsCompat.Type.statusBars())
+            view.setPadding(view.paddingLeft, statusBar.top, view.paddingRight, view.paddingBottom)
+            val params = view.layoutParams
+            params.height = (80 * resources.displayMetrics.density).toInt() + statusBar.top
+            view.layoutParams = params
+            insets
+        }
+        ViewCompat.requestApplyInsets(ui.toolbarInventario)
         ui.fabAgregar.isVisible = admin
         ui.fabAgregar.setOnClickListener { formulario(null) }
         ui.btnEscanear.setOnClickListener { escanear() }
         ui.btnVender.setOnClickListener { startActivity(Intent(this, VentaActivity::class.java)) }
+
+        ui.navView.getHeaderView(0)?.findViewById<android.widget.TextView>(R.id.tvHeaderRol)?.text =
+            if (admin) "Anaquel · Administrador" else "Anaquel · Empleado"
+
+        ui.navView.setNavigationItemSelectedListener { item ->
+            ui.drawerLayout.close()
+            when (item.itemId) {
+                R.id.navConfiguracion -> {
+                    val intent = Intent(this, ConfiguracionActivity::class.java).apply {
+                        putExtra("cuenta", cuenta)
+                    }
+                    startActivity(intent)
+                    true
+                }
+                R.id.navSalir -> {
+                    salir()
+                    true
+                }
+                else -> false
+            }
+        }
+
         val adaptador = ProductosAdapter(admin, ::formulario, ::confirmarEliminar)
         ui.rvProductos.adapter = adaptador
         val productos = db.productos()
@@ -203,12 +264,28 @@ class MainActivity : AppCompatActivity() {
         presentar(ui.root)
         ui.toolbarForm.title = if (p == null) "Nuevo producto" else "Editar producto"
         ui.toolbarForm.setNavigationOnClickListener { inventario() }
+        ViewCompat.setOnApplyWindowInsetsListener(ui.toolbarForm) { view, insets ->
+            val statusBar = insets.getInsets(WindowInsetsCompat.Type.statusBars())
+            view.setPadding(view.paddingLeft, statusBar.top, view.paddingRight, view.paddingBottom)
+            val params = view.layoutParams
+            params.height = (56 * resources.displayMetrics.density).toInt() + statusBar.top
+            view.layoutParams = params
+            insets
+        }
+        ViewCompat.requestApplyInsets(ui.toolbarForm)
         ui.btnCancelar.setOnClickListener { inventario() }
         ui.etNombre.setText(p?.nombre)
         ui.etCodigo.setText(p?.codigo)
         ui.etPrecio.setText(p?.let { BigDecimal.valueOf(it.centavos, 2).toPlainString() })
         ui.etStock.setText(p?.stock?.toString() ?: "0")
-        ui.ivProductoForm.load(foto) { fallback(R.drawable.placeholder_producto); error(R.drawable.placeholder_producto) }
+        ui.ivProductoForm.load(foto)
+        ui.btnTomarFoto.setOnClickListener {
+            if (androidx.core.content.ContextCompat.checkSelfPermission(this, android.Manifest.permission.CAMERA) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                camara.launch(null)
+            } else {
+                pedirPermisoCamara.launch(android.Manifest.permission.CAMERA)
+            }
+        }
         ui.btnElegirImagen.setOnClickListener { imagen.launch(arrayOf("image/*")) }
         ui.tilCodigo.setEndIconOnClickListener { escanear() }
         ui.btnGuardar.setOnClickListener { guardar(ui) }

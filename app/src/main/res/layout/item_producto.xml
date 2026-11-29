@@ -34,7 +34,6 @@
             android:layout_height="76dp"
             android:contentDescription="@string/cd_imagen_producto"
             android:scaleType="centerCrop"
-            android:src="@drawable/placeholder_producto"
             app:shapeAppearanceOverlay="@style/ShapeAppearance.App.Foto" />
 
         <LinearLayout

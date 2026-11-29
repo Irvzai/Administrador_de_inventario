@@ -28,8 +28,11 @@
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbarForm"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
+        android:layout_height="wrap_content"
+        android:minHeight="?attr/actionBarSize"
         android:background="@color/app_background"
+        android:fitsSystemWindows="true"
+        android:paddingTop="24dp"
         app:navigationContentDescription="@string/cd_volver"
         app:navigationIcon="@drawable/ic_arrow_back"
         app:navigationIconTint="@color/text_primary"
@@ -161,18 +164,36 @@
                 android:layout_width="match_parent"
                 android:layout_height="104dp"
                 android:contentDescription="@string/cd_imagen_producto"
-                android:background="@color/placeholder_bg" android:scaleType="fitCenter"
-                android:src="@drawable/placeholder_producto"
+                android:scaleType="fitCenter"
                 app:shapeAppearanceOverlay="@style/ShapeAppearance.App.FotoGrande" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnElegirImagen"
-                style="@style/Widget.App.BotonSecundario"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="@string/form_elegir_imagen"
-                app:icon="@drawable/ic_image" />
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTomarFoto"
+                    style="@style/Widget.App.BotonSecundario"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:text="Tomar foto"
+                    app:icon="@drawable/ic_camera" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnElegirImagen"
+                    style="@style/Widget.App.BotonSecundario"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:text="@string/form_elegir_imagen"
+                    app:icon="@drawable/ic_image" />
+            </LinearLayout>
 
         </LinearLayout>
     </ScrollView>

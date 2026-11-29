@@ -7,7 +7,7 @@
 -->
 <resources>
 
-    <style name="Theme.ProductosApp" parent="Theme.Material3.Light.NoActionBar">
+    <style name="Theme.ProductosApp" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/brand_primary</item>
         <item name="colorOnPrimary">@color/brand_on_primary</item>
         <item name="colorPrimaryContainer">@color/brand_primary_container</item>
@@ -20,9 +20,8 @@
         <item name="colorOutline">@color/field_outline</item>
         <item name="colorError">@color/error_red</item>
         <item name="android:colorBackground">@color/app_background</item>
-        <item name="android:statusBarColor">@color/app_background</item>
+        <item name="android:statusBarColor">@color/brand_primary</item>
         <item name="android:navigationBarColor">@color/app_background</item>
-        <item name="android:windowLightStatusBar">true</item>
     </style>
 
     <!-- Campos de texto con esquinas redondeadas -->

@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
     <application
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -11,8 +14,9 @@
         android:roundIcon="@drawable/ic_app"
         android:supportsRtl="true"
         android:theme="@style/Theme.ProductosApp">
-        <activity android:name=".LectorActivity" android:exported="false" android:screenOrientation="sensorLandscape" android:theme="@style/zxing_CaptureTheme" />
+        <activity android:name=".LectorActivity" android:exported="false" android:screenOrientation="portrait" android:theme="@style/zxing_CaptureTheme" />
         <activity android:name=".VentaActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ConfiguracionActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".MainActivity"
             android:exported="true"

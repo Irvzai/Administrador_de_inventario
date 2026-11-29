@@ -43,6 +43,15 @@ class VentaActivity : AppCompatActivity() {
         }
 
         binding.toolbarVenta.setNavigationOnClickListener { finish() }
+        ViewCompat.setOnApplyWindowInsetsListener(binding.toolbarVenta) { view, insets ->
+            val statusBar = insets.getInsets(WindowInsetsCompat.Type.statusBars())
+            view.setPadding(view.paddingLeft, statusBar.top, view.paddingRight, view.paddingBottom)
+            val params = view.layoutParams
+            params.height = (56 * resources.displayMetrics.density).toInt() + statusBar.top
+            view.layoutParams = params
+            insets
+        }
+        ViewCompat.requestApplyInsets(binding.toolbarVenta)
 
         adaptador = CarritoAdapter(carrito.toList(), { producto, nuevaCantidad ->
             if (nuevaCantidad <= 0) {

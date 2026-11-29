@@ -72,6 +72,16 @@ class Almacen(private val context: Context, archivo: String = "anaquel.db") : SQ
             it.moveToFirst() && MessageDigest.isEqual(it.getBlob(1), derivar(password, it.getBlob(0)))
         }
 
+    fun actualizarPasswordEmpleado(nuevaClave: String) {
+        val db = writableDatabase
+        val sal = ByteArray(16).also { SecureRandom().nextBytes(it) }
+        val claveDerivada = derivar(nuevaClave, sal)
+        db.update("cuentas", ContentValues().apply {
+            put("sal", sal)
+            put("clave", claveDerivada)
+        }, "usuario=?", arrayOf("empleado"))
+    }
+
     fun productos(): List<Producto> = readableDatabase.rawQuery(
         "SELECT id,nombre,codigo,centavos,stock,foto FROM productos ORDER BY nombre COLLATE NOCASE,id", null
     ).use { cursor ->
